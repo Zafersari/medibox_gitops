@@ -1,0 +1,15 @@
+{
+  "name": "@medibox/ingest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telemetry ingest: MQTT \u2192 SQLite with deduplication and gap detection (M9)",
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --import tsx src/main.ts",
+    "report": "node --disable-warning=ExperimentalWarning --import tsx src/report.ts"
+  },
+  "dependencies": {
+    "@medibox/contract": "*",
+    "mqtt": "^5.16.1"
+  }
+}

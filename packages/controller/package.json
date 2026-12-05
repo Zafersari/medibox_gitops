@@ -1,0 +1,14 @@
+{
+  "name": "@medibox/controller",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitOps rollout controller: canary and staged rollouts, abort on errors, pause on offline devices (M5, M6)",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@medibox/contract": "*",
+    "mqtt": "^5.16.1"
+  }
+}

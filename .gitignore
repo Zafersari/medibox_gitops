@@ -7,3 +7,5 @@ coverage/
 # never commit signing keys (M7) – only the public key belongs in the repo
 *.key
 *private*.pem
+data/
+artifacts/

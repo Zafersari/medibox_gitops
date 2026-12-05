@@ -1,0 +1,19 @@
+{
+  "name": "@medibox/fake-device",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simulated MediBox devices that speak the MQTT contract (telemetry, store-and-forward, OTA, self-test, local rollback)",
+  "type": "module",
+  "scripts": {
+    "devices": "tsx src/cli-devices.ts",
+    "artifacts": "tsx src/cli-artifacts.ts",
+    "release": "tsx src/cli-release.ts",
+    "send-update": "tsx src/cli-send-update.ts",
+    "sim-init": "tsx src/cli-sim-init.ts"
+  },
+  "dependencies": {
+    "@medibox/contract": "*",
+    "mqtt": "^5.16.1",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,22 @@
+# Local development backend (M9): only the MQTT broker runs in Docker.
+# The ingest service writes to a SQLite file and runs with `npm run ingest`.
+# The same setup moves to k3s later (deploy/k8s/, after 7 Dec).
+#
+#   npm run broker:up     start
+#   npm run broker:logs   follow the broker log
+#   npm run broker:down   stop (retained messages stay in the volume)
+name: medibox
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: medibox-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+
+volumes:
+  mosquitto-data:

@@ -1,0 +1,13 @@
+# Simulated fleet – same groups as the real fleet/, used with "npm run devices".
+apiVersion: medibox.dev/v1
+kind: DeviceGroups
+spec:
+  groups:
+    - name: canary
+      description: Gets every release first. Its result decides if the rollout continues.
+      devices:
+        - medibox-01
+    - name: rest
+      description: Updated only after the canary wave is healthy.
+      devices:
+        - medibox-02

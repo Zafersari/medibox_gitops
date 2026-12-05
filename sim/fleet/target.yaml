@@ -1,0 +1,6 @@
+# Desired state of the SIMULATED fleet. Change spec.release and commit → the controller rolls it out.
+# Releases in releases/ are created by "npm run sim:init" / "npm run sim:release -- <v> --fleet sim/fleet".
+apiVersion: medibox.dev/v1
+kind: FleetTarget
+spec:
+  release: 1.0.0

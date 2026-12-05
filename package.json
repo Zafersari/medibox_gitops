@@ -8,15 +8,30 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
     "validate": "tsx scripts/validate-fleet.ts fleet",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "broker:up": "docker compose -f deploy/docker-compose.yml up -d",
+    "broker:down": "docker compose -f deploy/docker-compose.yml down",
+    "broker:logs": "docker compose -f deploy/docker-compose.yml logs -f mosquitto",
+    "ingest": "npm run start -w @medibox/ingest",
+    "report": "npm run report -w @medibox/ingest",
+    "sample": "tsx scripts/send-sample-telemetry.ts",
+    "devices": "npm run devices -w @medibox/fake-device --",
+    "artifacts": "npm run artifacts -w @medibox/fake-device",
+    "sim:release": "npm run release -w @medibox/fake-device --",
+    "sim:update": "npm run send-update -w @medibox/fake-device --",
+    "controller": "npm run start -w @medibox/controller",
+    "sim:init": "npm run sim-init -w @medibox/fake-device --",
+    "validate:sim": "tsx scripts/validate-fleet.ts sim/fleet"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "aedes": "^1.2.0",
+    "mqtt": "^5.16.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
